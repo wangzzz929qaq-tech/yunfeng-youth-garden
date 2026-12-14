@@ -9,25 +9,36 @@ const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
-menuButton.addEventListener('click', () => {
-  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? '打开导航菜单' : '关闭导航菜单');
-  nav.classList.toggle('open', !isOpen);
-});
-
-navLinks.forEach(link => link.addEventListener('click', () => {
+const closeMenu = () => {
+  if (!menuButton || !nav) return;
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', '打开导航菜单');
   nav.classList.remove('open');
-}));
+};
 
-document.addEventListener('click', event => {
-  if (!nav.contains(event.target) && !menuButton.contains(event.target)) {
-    menuButton.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-  }
-});
+if (menuButton && nav) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? '打开导航菜单' : '关闭导航菜单');
+    nav.classList.toggle('open', !isOpen);
+  });
+
+  navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target) && !menuButton.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+}
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
