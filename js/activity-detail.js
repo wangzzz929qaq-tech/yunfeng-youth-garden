@@ -13,7 +13,7 @@ const activities = {
   },
   craft: {
     title: '润唇膏手作课堂',
-    category: '乡土实践 · 匠心手作',
+    category: '匠心手作 · 孟冬特别活动',
     year: '时间 · 2026年冬季',
     date: '2026年 · 冬季',
     place: '地点 · 水墨云峰',
